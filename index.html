@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Growth Up </title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Growth Up</h1>
+
+  <div class="container">
+    <canvas id="game"></canvas>
+    <!-- Leaderboard (top-right) -->
+    <aside id="leaderboard" class="panel leaderboard" aria-label="Leaderboard">
+      <h3>Leaderboard</h3>
+      <ol id="leaders">
+        <!-- sample entries will be populated by JS (or show placeholders) -->
+        <li>Player1 — 120</li>
+        <li>Bot42 — 98</li>
+        <li>Bot12 — 76</li>
+      </ol>
+    </aside>
+
+    <!-- Player score (top-left) -->
+    <div id="myScore" class="panel my-score" aria-label="My Score">
+      <strong>My score</strong>
+      <div id="scoreValue">Size: 22</div>
+    </div>
+
+    <!-- Debug / diagnostics (visible on-screen) -->
+    <div id="debugInfo" class="panel debug" aria-hidden="true">
+      <div id="debugText">Debug: initializing...</div>
+    </div>
+
+    <!-- Start overlay (centered) -->
+    <div id="startOverlay" class="start-overlay">
+      <div class="start-card">
+        <div class="start-top">
+          <div class="overlay-score small-panel">
+            <div class="label">My score</div>
+            <div id="overlayScoreValue" class="value">Size: 22</div>
+          </div>
+          <div class="overlay-leaderboard small-panel">
+            <div class="label">Leaderboard</div>
+            <ol id="overlayLeaders">
+              <li>Player1 — 120</li>
+              <li>Bot42 — 98</li>
+              <li>Bot12 — 76</li>
+            </ol>
+          </div>
+        </div>
+        <div id="startBtn" class="start-btn" role="button" tabindex="0">START</div>
+        <div class="start-hint">Tap to begin — robots are roaming the background</div>
+        <div class="overlay-controls small-panel">
+          <button class="mini">⟳</button>
+          <button class="mini">÷</button>
+          <button class="mini">⤴</button>
+          <button class="mini">⤵</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rotate-to-portrait notice (visible on mobile landscape) -->
+    <div id="rotateNotice" class="rotate-notice" aria-hidden="true">
+      <div class="rotate-card">Please rotate your device to portrait to play</div>
+    </div>
+
+    <!-- Controls (clustered / scattered) bottom-right -->
+    <div class="controls-bottom-right" aria-hidden="false">
+      <button id="resetBtn" title="Reset" aria-label="Reset">⟳</button>
+      <button id="divideBtn" title="Divide / Split" aria-label="Divide">÷</button>
+      <button id="returnBtn" disabled title="Return" aria-label="Return">⤴</button>
+      <button id="ejectBtn" title="Eject" aria-label="Eject">⤵</button>
+      <!-- recenter kept but hidden by CSS -->
+      <button id="recenterBtn" title="Recenter" aria-label="Recenter" style="display:none;">⤾</button>
+    </div>
+
+    <!-- Mobile portrait request button (visible on phones) -->
+    <div id="portraitBtn" class="portrait-btn" aria-hidden="false" title="Switch to portrait">⤢</div>
+
+    <!-- Left-side mobile joystick control (visible on mobile) -->
+    <div id="mobileJoystick" class="mobile-joystick" aria-hidden="false">
+      <div class="knob"></div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

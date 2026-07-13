@@ -1,0 +1,325 @@
+*{box-sizing:border-box}
+
+h1{
+  margin:0;
+  font-size:26px;
+  text-align:center;
+  position:fixed;
+  left:50%;
+  top:12px;
+  transform:translateX(-50%);
+  z-index:1006;
+  padding:10px 18px;
+  color:#e6eef8;
+  background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(14,165,233,0.06));
+  border-left: 4px solid rgba(16,185,129,0.95);
+  border-radius:10px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.55);
+  font-weight:800;
+  letter-spacing:1px;
+  min-width:220px;
+}
+p{position:relative; z-index:1003}
+
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  margin:0; /* make the page fill the viewport */
+  background:#0f172a;
+  color:#e6eef8;
+}
+
+.container{display:block}
+
+/* Make the game canvas fill the entire viewport like agar.io */
+canvas{
+  position:fixed;
+  left:0;
+  top:0;
+  width:100vw;
+  height:100vh;
+  background:#071028;
+  border-radius:0;
+  touch-action:none;
+  display:block;
+  z-index:0;
+}
+
+/* Sidebar floats over the canvas (controls overlay) */
+.sidebar{
+  position:fixed;
+  right:16px;
+  top:16px;
+  width:auto;
+  background:rgba(2,6,23,0.36);
+  padding:10px;
+  border-radius:12px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(2,6,23,0.6);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:center;
+}
+
+/* Make controls more accessible on small screens: pin sidebar to right */
+@media (max-width: 900px){
+  .container{align-items:stretch}
+  .sidebar{
+    right:10px;
+    top:12px;
+    width:120px;
+    padding:8px;
+    border-radius:10px;
+    z-index:1000;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  button{font-size:14px;padding:10px}
+}
+# Buttons styled to resemble agar.io controls
+button{
+  width:52px;
+  height:52px;
+  padding:0;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.06);
+  background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  color:#e6eef8;
+  cursor:pointer;
+  box-shadow: 0 8px 18px rgba(2,6,23,0.6);
+  font-weight:700;
+  font-size:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .08s ease, opacity .12s ease, box-shadow .08s ease;
+}
+
+button:active{ transform: translateY(1px) }
+
+/* Primary action look (colorful like agar) */
+.sidebar button:not(:disabled){
+  background:linear-gradient(180deg,#6ee7b7,#34d399);
+  color:#063327;
+  border-color: rgba(0,0,0,0.08);
+}
+
+/* Disabled state: dim and remove elevation */
+button:disabled{
+  opacity:0.28;
+  cursor:not-allowed;
+  filter:grayscale(18%);
+  box-shadow:none;
+  background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+  color:rgba(230,238,248,0.7);
+}
+
+/* Slightly smaller buttons on very small screens */
+@media (max-width:420px){
+  .sidebar button{ width:46px; height:46px; font-size:18px }
+}
+#stats{margin-top:10px;font-size:14px}
+
+/* Top-right leaderboard panel */
+.panel{
+  position:fixed;
+  color:#e6eef8;
+  background:rgba(3,7,18,0.6);
+  padding:10px 12px;
+  border-radius:10px;
+  box-shadow:0 8px 24px rgba(2,6,23,0.6);
+  backdrop-filter: blur(4px);
+  font-size:14px;
+}
+
+.leaderboard{
+  right:16px;
+  top:16px;
+  width:200px;
+  padding:12px;
+  background: linear-gradient(135deg, rgba(14,165,233,0.10), rgba(99,102,241,0.06));
+  border-left: 4px solid rgba(6,182,212,0.95);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.55);
+  min-width:180px;
+}
+
+.leaderboard h3{margin:0 0 8px;font-size:14px;font-weight:700;color:#a7f3d0}
+.leaderboard ol{margin:0;padding-left:18px;font-size:14px}
+.leaderboard li{padding:4px 0;color:#e6eef8}
+.leaderboard li:first-child{font-weight:800;color:#fff}
+
+/* My score panel (top-left) */
+.my-score{
+  left:16px;
+  top:16px;
+}
+
+/* Make My Score larger and colorful */
+.my-score{
+  padding:12px 14px;
+  background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(14,165,233,0.12));
+  border: 1px solid rgba(255,255,255,0.04);
+  border-left: 4px solid rgba(16,185,129,0.9);
+  font-size:15px;
+  min-width:140px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.55);
+}
+
+#scoreValue{
+  font-weight:800;
+  font-size:18px;
+  color: #06b6d4;
+  text-shadow: 0 2px 6px rgba(2,6,23,0.55);
+}
+
+/* hide recenter button explicitly (kept in DOM for safety) */
+#recenterBtn{ display:none !important }
+
+.my-score strong{display:block;font-size:13px;margin-bottom:4px}
+
+/* Bottom-right controls (scattered layout) */
+.controls-bottom-right{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  display:grid;
+  grid-template-columns: repeat(2, 72px);
+  gap:12px;
+  padding:8px;
+  pointer-events:auto;
+  align-items:center;
+  justify-items:center;
+  z-index:1001;
+}
+
+/* grid buttons: two-by-two layout */
+.controls-bottom-right button{
+  position:relative;
+  pointer-events:auto;
+  width:72px;
+  height:72px;
+  font-size:26px;
+}
+
+/* smaller recenter button inside the grid */
+.controls-bottom-right button#recenterBtn{
+  width:48px;
+  height:48px;
+  font-size:18px;
+  padding:0;
+  border-radius:10px;
+}
+
+/* Ensure leaderboard and my-score appear above controls */
+.panel, .my-score{ z-index:1002 }
+.controls-bottom-right{ z-index:1001 }
+
+/* Debug panel (top-left, below my-score) */
+#debugInfo{
+  left:16px;
+  top:72px;
+  width:240px;
+  z-index:1004;
+  display: none !important;
+}
+
+#debugInfo button{
+  margin-top:8px;
+  width:100%;
+  padding:6px 8px;
+  border-radius:8px;
+  font-weight:600;
+}
+
+/* Start overlay styles */
+.start-overlay{
+  position:fixed;
+  left:0; right:0; top:0; bottom:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(rgba(2,6,23,0.55), rgba(2,6,23,0.55));
+  z-index:10050;
+  pointer-events:auto;
+}
+.start-card{
+  text-align:center;
+  color: #e6eef8;
+}
+.start-btn{
+  display:inline-block;
+  background:linear-gradient(180deg,#10b981,#06b6d4);
+  color:#021212;
+  font-weight:800;
+  padding:24px 42px;
+  border-radius:12px;
+  font-size:28px;
+  cursor:pointer;
+  box-shadow:0 12px 36px rgba(2,6,23,0.6);
+}
+.start-hint{margin-top:10px;opacity:0.85;font-size:14px}
+
+/* Rotate notice styles (shown when mobile in landscape) */
+.rotate-notice{ display:none; position:fixed; left:0; top:0; right:0; bottom:0; align-items:center; justify-content:center; z-index:11000; }
+.rotate-card{ background:rgba(2,6,23,0.9); color:#fff; padding:18px 22px; border-radius:12px; font-weight:700; box-shadow:0 12px 36px rgba(0,0,0,0.6); text-align:center }
+
+/* Show rotate notice when device is narrow but in landscape (mobile) */
+@media (max-width:900px) and (orientation:landscape){
+  .rotate-notice{ display:flex }
+  /* hide controls/start overlay while asking to rotate */
+  .start-overlay, .controls-bottom-right, .leaderboard, .my-score { opacity:0.4; pointer-events:none }
+}
+
+/* Portrait button (shows on mobile to attempt lock to portrait) */
+.portrait-btn{
+  position:fixed;
+  left:16px;
+  bottom:18px;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background: linear-gradient(180deg,#06b6d4,#10b981);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#021212;
+  font-weight:800;
+  z-index:11002;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  cursor:pointer;
+}
+/* hide on desktop */
+@media (min-width:901px){ .portrait-btn{ display:none } }
+
+/* Mobile joystick */
+.mobile-joystick{
+  position:fixed;
+  left:14px;
+  bottom:92px;
+  width:96px;
+  height:96px;
+  border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 2px solid rgba(255,255,255,0.06);
+  z-index:11001;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  touch-action:none;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+}
+.mobile-joystick .knob{
+  width:44px; height:44px; border-radius:50%; background:linear-gradient(180deg,#6ee7b7,#34d399); box-shadow: 0 6px 14px rgba(2,6,23,0.45);
+}
+/* hide joystick on desktop */
+@media (min-width:901px){ .mobile-joystick{ display:none } }
+
+/* start overlay panels */
+.start-top{ display:flex; gap:12px; justify-content:center; align-items:flex-start; margin-bottom:18px }
+.small-panel{ background: rgba(255,255,255,0.03); padding:8px 10px; border-radius:8px; min-width:120px }
+.small-panel .label{ font-size:12px; opacity:0.8; margin-bottom:6px }
+.overlay-leaderboard ol{ margin:0; padding-left:16px; font-size:13px }
+.overlay-score .value{ font-weight:700; font-size:16px }
+.overlay-controls{ display:flex; gap:8px; justify-content:center; margin-top:12px }
+.overlay-controls .mini{ width:48px; height:48px; border-radius:10px; font-size:20px; background:linear-gradient(180deg,#6ee7b7,#34d399); border:0; color:#063327 }
